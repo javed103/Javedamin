@@ -495,6 +495,7 @@
     background: linear-gradient(135deg, rgba(0,200,255,0.04) 0%, transparent 60%);
     opacity: 0;
     transition: opacity 0.4s;
+    pointer-events: none;
   }
 
   .project-card:hover { border-color: rgba(0,200,255,0.3); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
@@ -896,6 +897,9 @@
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s;
     padding-bottom: 2px;
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
   }
   .project-link:hover { border-color: var(--accent); }
   .project-link::after { content: '→'; transition: transform 0.2s; }
@@ -1247,6 +1251,16 @@
         <div class="project-tech">
           <span>Flutter</span><span>Firebase</span><span>Google Maps API</span>
         </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">08 — Community Web App &amp; PWA</div>
+        <div class="project-name">VisaWait Germany</div>
+        <p class="project-desc">Community-driven German visa appointment waitlist estimator and live tracker for embassies worldwide (RK-Termin, Auslandsportal &amp; VFS). Features FIFO queue-velocity forecasting, privacy-safe SHA-256 reference masking, real-time community chat, built-in visitor analytics, and installable PWA support.</p>
+        <div class="project-tech">
+          <span>Node.js</span><span>Express</span><span>SQLite</span><span>Tailwind CSS</span><span>Chart.js</span><span>PWA</span><span>Nginx</span>
+        </div>
+        <a href="https://visawait.editpdfdoc.com" target="_blank" rel="noopener noreferrer" class="project-link">Visit Live App</a>
       </div>
 
     </div>
