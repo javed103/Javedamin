@@ -3,1482 +3,1568 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Javed Amin — Senior Software Engineer</title>
+<title>Javed Amin — AI Engineer, Forward Deployed Engineer &amp; Senior Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Javed Amin — Senior Full-Stack Developer &amp; AI/FDE Engineer in Aachen, Germany. Open-source AI platforms (OpenFDE, VoxOps, ExtractFDE), enterprise SaaS, and M.Sc. Data Science at RWTH Aachen.">
+<meta property="og:title" content="Javed Amin — AI Engineer &amp; Senior Full-Stack Developer">
+<meta property="og:description" content="6+ years building scalable full-stack platforms, ACL-aware RAG systems, real-time Voice AI agents, and structured PDF extraction engines.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://javed103.github.io/Javedamin/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ── DARK THEME (default) ── */
   :root {
-    --bg: #050a0f;
-    --bg2: #080f17;
-    --surface: #0d1824;
-    --nav-bg: rgba(5,10,15,0.96);
-    --border: rgba(0,200,255,0.12);
-    --accent: #00c8ff;
-    --accent2: #7b5ea7;
-    --accent3: #00ffa3;
-    --text: #e8f4f8;
-    --muted: #7a9db5;
-    --grid-line: rgba(0,200,255,0.03);
-    --glow: 0 0 40px rgba(0,200,255,0.15);
-    --theme-icon: '☀';
+    --bg: #060913;
+    --bg-elev: #0b1120;
+    --surface: #0f172a;
+    --surface-hover: #131f38;
+    --nav-bg: rgba(6, 9, 19, 0.85);
+    --border: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(99, 102, 241, 0.42);
+    --text: #f1f5f9;
+    --text-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --indigo: #6366f1;
+    --indigo-soft: rgba(99, 102, 241, 0.14);
+    --cyan: #06b6d4;
+    --cyan-soft: rgba(6, 182, 212, 0.12);
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --amber: #f59e0b;
+    --grid-line: rgba(148, 163, 184, 0.04);
+    --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
   }
 
-  /* ── LIGHT THEME ── */
   [data-theme="light"] {
-    --bg: #f4f7fb;
-    --bg2: #eaeff6;
+    --bg: #f8fafc;
+    --bg-elev: #f1f5f9;
     --surface: #ffffff;
-    --nav-bg: rgba(244,247,251,0.96);
-    --border: rgba(0,100,180,0.13);
-    --accent: #0077c2;
-    --accent2: #6b4fa0;
-    --accent3: #00956b;
-    --text: #0d1824;
-    --muted: #4a6a88;
-    --grid-line: rgba(0,100,180,0.04);
-    --glow: 0 0 40px rgba(0,119,194,0.10);
-    --theme-icon: '☾';
-  }
-
-  /* smooth theme transitions */
-  *, *::before, *::after {
-    transition-property: background-color, border-color, color, box-shadow;
-    transition-duration: 0.35s;
-    transition-timing-function: ease;
+    --surface-hover: #f8fafc;
+    --nav-bg: rgba(248, 250, 252, 0.88);
+    --border: rgba(15, 23, 42, 0.10);
+    --border-strong: rgba(79, 70, 229, 0.35);
+    --text: #0f172a;
+    --text-soft: #334155;
+    --muted: #64748b;
+    --indigo: #4f46e5;
+    --indigo-soft: rgba(79, 70, 229, 0.10);
+    --cyan: #0891b2;
+    --cyan-soft: rgba(8, 145, 178, 0.10);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.10);
+    --amber: #d97706;
+    --grid-line: rgba(15, 23, 42, 0.04);
+    --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
 
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'DM Mono', monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
-    line-height: 1.7;
+    line-height: 1.65;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  /* ── NOISE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.6;
-  }
-
-  /* ── GRID BG ── */
-  .grid-bg {
+  .grid-backdrop {
     position: fixed;
     inset: 0;
     background-image:
       linear-gradient(var(--grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 60px 60px;
+    background-size: 56px 56px;
     pointer-events: none;
     z-index: 0;
-    transition: background-image 0.35s;
   }
 
-  /* ── NAV ── */
+  .ambient-orb-1, .ambient-orb-2 {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .ambient-orb-1 {
+    width: 520px; height: 520px;
+    top: -160px; right: -140px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.16), transparent 70%);
+  }
+  .ambient-orb-2 {
+    width: 440px; height: 440px;
+    bottom: -140px; left: -120px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.12), transparent 70%);
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ── NAVIGATION ── */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 1000;
-    padding: 20px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     background: var(--nav-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
-    transition: background 0.35s, border-color 0.35s;
   }
 
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 20px;
-    color: var(--accent);
+  .nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
-    letter-spacing: -0.5px;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.4px;
   }
 
-  .nav-logo span { color: var(--text); }
+  .brand-mark {
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--indigo), var(--cyan));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+  }
 
   .nav-links {
     display: flex;
-    gap: 36px;
+    align-items: center;
+    gap: 24px;
     list-style: none;
   }
 
   .nav-links a {
     color: var(--muted);
     text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: color 0.3s;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
   }
 
-  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--text);
+  }
 
-  /* ── SECTIONS ── */
-  section { position: relative; z-index: 1; }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 48px;
+  .icon-btn {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .hamburger {
+    display: none;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .mobile-drawer {
+    display: none;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+    background: var(--bg-elev);
+    padding: 12px 28px 18px;
+    gap: 10px;
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 0;
   }
 
   /* ── HERO ── */
   #hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 120px 0 80px;
+    padding: 118px 0 72px;
     position: relative;
-    overflow: hidden;
   }
 
-  .hero-glow {
-    position: absolute;
-    width: 700px;
-    height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,200,255,0.08) 0%, transparent 70%);
-    top: 50%;
-    right: -200px;
-    transform: translateY(-50%);
-    pointer-events: none;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 36px;
+    align-items: center;
   }
 
-  .hero-glow2 {
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(123,94,167,0.07) 0%, transparent 70%);
-    bottom: -100px;
-    left: -100px;
-    pointer-events: none;
-  }
-
-  .hero-tag {
+  .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(0,200,255,0.08);
-    border: 1px solid rgba(0,200,255,0.2);
-    border-radius: 2px;
-    padding: 6px 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 28px;
-    animation: fadeUp 0.8s ease both;
+    font-weight: 500;
+    margin-bottom: 20px;
   }
 
-  .hero-tag::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
+  .status-dot {
+    width: 7px; height: 7px;
     border-radius: 50%;
-    animation: pulse 2s infinite;
+    background: var(--emerald);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
   }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
+  h1.hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 5.4vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1.8px;
+    margin-bottom: 14px;
   }
 
-  .hero-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(52px, 8vw, 96px);
-    line-height: 1.0;
-    letter-spacing: -3px;
-    margin-bottom: 8px;
-    animation: fadeUp 0.8s 0.1s ease both;
+  .gradient-text {
+    background: linear-gradient(120deg, var(--indigo), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .hero-name .accent { color: var(--accent); }
+  .hero-subtitle {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 500;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+  }
 
-  .hero-title {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-size: clamp(20px, 3vw, 32px);
+  .hero-summary {
     color: var(--muted);
+    font-size: 15px;
+    max-width: 590px;
     margin-bottom: 28px;
-    animation: fadeUp 0.8s 0.2s ease both;
   }
 
-  .hero-desc {
-    max-width: 540px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 44px;
-    animation: fadeUp 0.8s 0.3s ease both;
-  }
-
-  .hero-cta {
+  .cta-row {
     display: flex;
-    gap: 16px;
     flex-wrap: wrap;
-    animation: fadeUp 0.8s 0.4s ease both;
+    gap: 12px;
   }
 
   .btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-    padding: 14px 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--indigo), #4f46e5);
+    color: #fff;
     text-decoration: none;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: all 0.3s;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-  }
-
-  .btn-primary:hover {
-    background: var(--accent3);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(0,255,163,0.3);
-  }
-
-  .btn-outline {
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 14px 32px;
-    text-decoration: none;
-    font-family: 'Syne', sans-serif;
     font-weight: 600;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: all 0.3s;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    font-size: 14px;
+    box-shadow: 0 10px 26px rgba(99, 102, 241, 0.28);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(99, 102, 241, 0.38);
   }
 
-  .btn-outline:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--border-strong);
     transform: translateY(-2px);
   }
 
-  .hero-stats {
-    display: flex;
-    gap: 48px;
-    margin-top: 64px;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-    animation: fadeUp 0.8s 0.5s ease both;
-  }
-
-  .stat-num {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 36px;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-top: 4px;
-  }
-
-  /* ── SECTION HEADINGS ── */
-  .section-header {
-    margin-bottom: 64px;
-  }
-
-  .section-num {
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(32px, 4vw, 52px);
-    letter-spacing: -2px;
-    line-height: 1.05;
-  }
-
-  .section-title em {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-weight: 400;
-    color: var(--muted);
-  }
-
-  /* ── EXPERIENCE ── */
-  #experience { padding: 120px 0; }
-
-  .exp-grid {
-    display: grid;
-    gap: 2px;
-  }
-
-  .exp-card {
+  .profile-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 36px 40px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s;
-    cursor: default;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
   }
 
-  .exp-card::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: var(--accent);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.4s ease;
-  }
-
-  .exp-card:hover { border-color: rgba(0,200,255,0.3); transform: translateX(8px); }
-  .exp-card:hover::before { transform: scaleY(1); }
-
-  .exp-header {
+  .profile-card-head {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
   }
 
-  .exp-company {
-    font-family: 'Syne', sans-serif;
+  .profile-card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--cyan);
+  }
+
+  .profile-meta {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .meta-k { color: var(--muted); }
+  .meta-v { color: var(--text); font-weight: 500; text-align: right; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-tile {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .kpi-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
     font-weight: 700;
-    font-size: 18px;
     color: var(--text);
   }
-
-  .exp-period {
+  .kpi-lbl {
     font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--accent);
-    background: rgba(0,200,255,0.08);
-    border: 1px solid rgba(0,200,255,0.15);
-    padding: 4px 12px;
-    white-space: nowrap;
-  }
-
-  .exp-role {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-size: 15px;
-    color: var(--accent3);
-    margin-bottom: 16px;
-  }
-
-  .exp-desc {
     color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 16px;
   }
 
-  .exp-desc li { margin-left: 20px; margin-bottom: 6px; }
+  /* ── SECTIONS ── */
+  section.block {
+    padding: 72px 0;
+  }
 
-  .tech-stack {
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.5px;
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-    margin-top: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--indigo);
+    margin-bottom: 6px;
   }
 
-  .tech-stack span { color: var(--muted); }
+  .section-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 3.4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+  }
 
-  /* ── SKILLS ── */
-  #skills { padding: 120px 0; background: var(--bg2); }
+  .section-sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 560px;
+  }
 
-  .skills-grid {
+  /* ── FLAGSHIP AI / FDE SPOTLIGHT ── */
+  .flagship-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 2px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
   }
 
-  .skill-cat {
+  .flagship-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 32px;
-    transition: all 0.3s;
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
   }
 
-  .skill-cat:hover { border-color: rgba(0,200,255,0.25); }
+  .flagship-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--indigo), var(--cyan));
+  }
 
-  .skill-cat-title {
-    font-family: 'Syne', sans-serif;
+  .flagship-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+
+  .badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .pill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--indigo-soft);
+    color: var(--indigo);
+  }
+
+  .pill-metric {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
     font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
   }
 
-  .skill-tags {
+  .card-desc {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+
+  .card-bullets {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+  }
+  .card-bullets li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .card-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+  }
+
+  .tech-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cyan);
+    text-decoration: none;
+    margin-top: auto;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  /* ── FILTERABLE PROJECTS ── */
+  .filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
 
-  .skill-tag {
-    background: rgba(0,200,255,0.06);
-    border: 1px solid rgba(0,200,255,0.1);
+  .filter-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
     color: var(--muted);
-    font-size: 11px;
-    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
     transition: all 0.2s;
   }
-
-  .skill-tag:hover {
-    background: rgba(0,200,255,0.12);
-    border-color: rgba(0,200,255,0.3);
-    color: var(--accent);
+  .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .filter-btn.active {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #fff;
   }
-
-  /* ── PROJECTS ── */
-  #projects { padding: 120px 0; }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
 
   .project-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 36px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s;
+    border-radius: 16px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, transform 0.2s;
   }
-
-  .project-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(0,200,255,0.04) 0%, transparent 60%);
-    opacity: 0;
-    transition: opacity 0.4s;
-    pointer-events: none;
+  .project-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
   }
+  .project-card.hidden { display: none; }
 
-  .project-card:hover { border-color: rgba(0,200,255,0.3); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
-  .project-card:hover::after { opacity: 1; }
-
-  .project-num {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--accent2);
-    margin-bottom: 16px;
-  }
-
-  .project-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 20px;
-    margin-bottom: 12px;
-    color: var(--text);
-  }
-
-  .project-desc {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.75;
-    flex: 1;
-    margin-bottom: 20px;
-  }
-
-  .project-tech {
+  .project-top {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
   }
 
-  .project-tech span {
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--accent3);
-    background: rgba(0,255,163,0.06);
-    border: 1px solid rgba(0,255,163,0.12);
-    padding: 3px 8px;
+  .project-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
   }
 
-  /* ── CERTIFICATIONS ── */
-  #certifications { padding: 120px 0; background: var(--bg2); }
+  .project-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
 
-  .certs-grid {
+  /* ── EXPERIENCE TIMELINE ── */
+  .timeline {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 2px;
+    gap: 14px;
   }
 
-  .cert-card {
+  .exp-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 28px 32px;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
+    border-radius: 16px;
+    padding: 24px 26px;
+    transition: border-color 0.2s;
   }
+  .exp-card:hover { border-color: var(--border-strong); }
 
-  .cert-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    transform: scaleX(0);
-    transition: transform 0.3s;
-    transform-origin: left;
-  }
-
-  .cert-card:hover { border-color: rgba(0,200,255,0.25); }
-  .cert-card:hover::before { transform: scaleX(1); }
-
-  .cert-issuer {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 12px;
-  }
-
-  .cert-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--text);
-    line-height: 1.4;
-    margin-bottom: 8px;
-  }
-
-  .cert-date {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .cert-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 14px;
-    font-size: 10px;
-    color: var(--accent3);
-    letter-spacing: 1px;
-  }
-
-  .cert-badge::before {
-    content: '✓';
-    width: 16px;
-    height: 16px;
-    background: rgba(0,255,163,0.15);
-    border: 1px solid rgba(0,255,163,0.3);
+  .exp-top {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    border-radius: 50%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .exp-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .exp-company {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cyan);
+  }
+
+  .exp-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    white-space: nowrap;
+  }
+
+  .exp-list {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin: 12px 0 14px;
+    font-size: 13.5px;
+    color: var(--text-soft);
+  }
+  .exp-list li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .exp-list li::before {
+    content: '•';
+    position: absolute;
+    left: 2px;
+    color: var(--indigo);
+    font-weight: 700;
+  }
+
+  /* ── SKILLS MATRIX ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .skill-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  /* ── CREDENTIALS ── */
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .cred-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+
+  .cred-issuer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+
+  .cred-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .cred-meta {
+    font-size: 13px;
+    color: var(--muted);
   }
 
   /* ── CONTACT ── */
-  #contact {
-    padding: 120px 0;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .contact-glow {
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(0,200,255,0.06) 0%, transparent 70%);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-  }
-
-  .contact-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .contact-big {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(40px, 5vw, 72px);
-    letter-spacing: -3px;
-    line-height: 1;
-  }
-
-  .contact-big em {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-weight: 400;
-    color: var(--muted);
-    display: block;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .contact-item {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  .contact-box {
+    background: var(--surface);
     border: 1px solid var(--border);
-    padding: 20px 24px;
+    border-radius: 22px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 28px;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .contact-tile {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
     text-decoration: none;
     color: var(--text);
-    transition: all 0.3s;
-    background: var(--surface);
-  }
-
-  .contact-item:hover {
-    border-color: rgba(0,200,255,0.3);
-    transform: translateX(8px);
-    color: var(--accent);
-  }
-
-  .contact-icon {
-    width: 40px;
-    height: 40px;
-    background: rgba(0,200,255,0.08);
-    border: 1px solid rgba(0,200,255,0.15);
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
+    flex-direction: column;
+    gap: 2px;
+    transition: border-color 0.2s;
   }
-
-  .contact-label {
-    font-size: 11px;
-    letter-spacing: 2px;
+  .contact-tile:hover { border-color: var(--border-strong); }
+  .contact-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
     text-transform: uppercase;
     color: var(--muted);
-    display: block;
-    margin-bottom: 2px;
   }
-
-  .contact-value {
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
+  .contact-val {
+    font-size: 13px;
     font-weight: 600;
+    word-break: break-word;
   }
 
-  /* ── FOOTER ── */
   footer {
     border-top: 1px solid var(--border);
-    padding: 32px 0;
-    position: relative;
-    z-index: 1;
+    padding: 28px 0 36px;
+    margin-top: 32px;
+    color: var(--muted);
+    font-size: 12.5px;
   }
 
   .footer-inner {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .footer-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--text);
-  }
-
-  .footer-copy {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
+  /* ── REVEAL ANIMATION ── */
   .reveal {
     opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
   }
-
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* ── DIVIDER ── */
-  .divider {
-    width: 60px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), transparent);
-    margin: 20px 0 0;
+  /* ── RESPONSIVE ── */
+  @media (max-width: 980px) {
+    .hero-grid, .flagship-grid, .skills-grid, .contact-box {
+      grid-template-columns: 1fr;
+    }
+    .projects-grid, .cred-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
-  /* ── SCROLLBAR ── */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: rgba(0,200,255,0.3); border-radius: 2px; }
-
-  /* ── MOBILE ── */
   @media (max-width: 768px) {
-    nav { padding: 16px 24px; }
     .nav-links { display: none; }
-    .hamburger { display: flex; }
-    .container { padding: 0 24px; }
-    .hero-stats { gap: 32px; flex-wrap: wrap; }
-    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
-    .footer-inner { flex-direction: column; text-align: center; }
-  }
-
-  /* ── THEME TOGGLE ── */
-  .theme-toggle {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 4px 6px;
-    cursor: pointer;
-    transition: border-color 0.3s, background 0.35s;
-    flex-shrink: 0;
-  }
-  .theme-toggle:hover { border-color: var(--accent); }
-
-  .theme-toggle .t-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.25s, transform 0.3s;
-    position: relative;
-    z-index: 1;
-    color: var(--muted);
-  }
-  .theme-toggle .t-btn:hover { color: var(--accent); transform: scale(1.15); }
-  .theme-toggle .t-btn.active { color: var(--text); }
-
-  .theme-toggle .t-track {
-    position: absolute;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--accent);
-    opacity: 0.15;
-    transition: left 0.3s cubic-bezier(.4,0,.2,1);
-    left: 4px;
-    top: 4px;
-  }
-  [data-theme="light"] .theme-toggle .t-track { left: 38px; }
-
-  .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  /* ── HAMBURGER ── */
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-  }
-  .hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--accent);
-    transition: all 0.3s;
-  }
-  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-
-  /* ── MOBILE MENU ── */
-  .mobile-menu {
-    position: fixed;
-    top: 64px; left: 0; right: 0;
-    background: rgba(5,10,15,0.98);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease, padding 0.3s;
-    z-index: 999;
-    backdrop-filter: blur(20px);
-  }
-  .mobile-menu.open {
-    max-height: 400px;
-    padding: 16px 0;
-  }
-  .mobile-menu a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 14px 24px;
-    border-bottom: 1px solid rgba(0,200,255,0.05);
-    transition: color 0.2s, background 0.2s;
-    cursor: pointer;
-  }
-  .mobile-menu a:hover { color: var(--accent); background: rgba(0,200,255,0.04); }
-
-  /* ── PROJECT LINK ── */
-  .project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 16px;
-    font-size: 11px;
-    color: var(--accent);
-    text-decoration: none;
-    letter-spacing: 1px;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s;
-    padding-bottom: 2px;
-    position: relative;
-    z-index: 2;
-    align-self: flex-start;
-  }
-  .project-link:hover { border-color: var(--accent); }
-  .project-link::after { content: '→'; transition: transform 0.2s; }
-  .project-link:hover::after { transform: translateX(4px); }
-  .cursor-glow {
-    position: fixed;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,200,255,0.04) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 1;
-    transform: translate(-50%, -50%);
-    transition: left 0.08s, top 0.08s;
+    .hamburger { display: inline-flex; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 18px; }
+    .nav-inner { padding: 12px 18px; }
   }
 </style>
 </head>
 <body>
 
-<div class="grid-bg"></div>
-<div class="cursor-glow" id="cursorGlow"></div>
+<div class="grid-backdrop"></div>
+<div class="ambient-orb-1"></div>
+<div class="ambient-orb-2"></div>
 
-<!-- NAV -->
 <nav>
-  <a href="#hero" class="nav-logo" data-scroll="hero">JA<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="#experience" data-scroll="experience">Experience</a></li>
-    <li><a href="#skills" data-scroll="skills">Skills</a></li>
-    <li><a href="#projects" data-scroll="projects">Projects</a></li>
-    <li><a href="#certifications" data-scroll="certifications">Certs</a></li>
-    <li><a href="#contact" data-scroll="contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <div class="theme-toggle" id="themeToggle" title="Toggle theme">
-      <div class="t-track"></div>
-      <button class="t-btn active" id="btnDark" aria-label="Dark mode">🌙</button>
-      <button class="t-btn" id="btnLight" aria-label="Light mode">☀️</button>
+  <div class="nav-inner">
+    <a href="#hero" class="brand" data-scroll="hero">
+      <span class="brand-mark">JA</span>
+      <span>Javed Amin</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#flagship" data-scroll="flagship">AI / FDE Systems</a></li>
+      <li><a href="#projects" data-scroll="projects">Projects</a></li>
+      <li><a href="#experience" data-scroll="experience">Experience</a></li>
+      <li><a href="#skills" data-scroll="skills">Skills</a></li>
+      <li><a href="#credentials" data-scroll="credentials">Education &amp; Certs</a></li>
+      <li><a href="#contact" data-scroll="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="https://github.com/javed103" target="_blank" rel="noopener noreferrer" class="icon-btn">GitHub</a>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">☀️ Light</button>
+      <button type="button" class="hamburger" id="menuBtn" aria-label="Toggle menu">☰</button>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#flagship" data-scroll="flagship">AI / FDE Systems</a>
+    <a href="#projects" data-scroll="projects">Projects</a>
+    <a href="#experience" data-scroll="experience">Experience</a>
+    <a href="#skills" data-scroll="skills">Skills</a>
+    <a href="#credentials" data-scroll="credentials">Education &amp; Certs</a>
+    <a href="#contact" data-scroll="contact">Contact</a>
   </div>
 </nav>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#" data-scroll="experience">Experience</a>
-  <a href="#" data-scroll="skills">Skills</a>
-  <a href="#" data-scroll="projects">Projects</a>
-  <a href="#" data-scroll="certifications">Certs</a>
-  <a href="#" data-scroll="contact">Contact</a>
-</div>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="container">
-    <div class="hero-tag">Available for new opportunities</div>
-    <h1 class="hero-name"><span class="accent">Javed</span><br>Amin</h1>
-    <p class="hero-title">Senior Software Engineer</p>
-    <p class="hero-desc">
-      Senior Software Engineer with an M.Sc. in Data Science from RWTH Aachen University and 6+ years of experience. Specialized in full-stack development, AI integrations, Shopware migrations, and startup product development. Currently leading technical architecture and development at Cyber Adler.
-    </p>
-    <div class="hero-cta">
-      <a href="#contact" data-scroll="contact" class="btn-primary">Get In Touch</a>
-      <a href="#projects" data-scroll="projects" class="btn-outline">View Projects</a>
-    </div>
-    <div class="hero-stats">
+<main class="container">
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid">
       <div>
-        <div class="stat-num">6+</div>
-        <div class="stat-label">Years Experience</div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Open to AI Engineer, Forward Deployed Engineer &amp; Senior Full-Stack Roles</span>
+        </div>
+        <h1 class="hero-title">
+          Building production<br><span class="gradient-text">AI &amp; Enterprise Systems</span>
+        </h1>
+        <p class="hero-subtitle">
+          Javed Amin — Senior Software Engineer · AI / ML Integration · E-Commerce
+        </p>
+        <p class="hero-summary">
+          Senior Software Engineer with <strong>6+ years</strong> of professional experience designing scalable full-stack platforms, enterprise e-commerce systems (Shopware 5/6), and production LLM applications in Python, FastAPI, TypeScript, and React. Currently leading system architecture &amp; AI compliance automation at <strong>Cyber Adler</strong> while completing an M.Sc. in Data Science at <strong>RWTH Aachen University</strong>.
+        </p>
+        <div class="cta-row">
+          <a href="#flagship" data-scroll="flagship" class="btn-primary">Explore Open-Source AI Repos →</a>
+          <a href="https://github.com/javed103" target="_blank" rel="noopener noreferrer" class="btn-secondary">github.com/javed103</a>
+          <a href="#contact" data-scroll="contact" class="btn-secondary">Contact Me</a>
+        </div>
       </div>
+
+      <aside class="profile-card">
+        <div class="profile-card-head">
+          <span class="profile-card-label">Engineer Snapshot</span>
+          <span class="pill-metric">DE Work Permit</span>
+        </div>
+        <div class="profile-meta">
+          <div class="meta-row">
+            <span class="meta-k">Location</span>
+            <span class="meta-v">52072 Aachen, Germany</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k">Work Permit</span>
+            <span class="meta-v">Unrestricted German Work Permit</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k">Languages</span>
+            <span class="meta-v">English (C2) · German (A2/B1)</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k">Focus</span>
+            <span class="meta-v">ACL RAG · Voice AI · Document AI</span>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div class="kpi-val">6+ Yrs</div>
+            <div class="kpi-lbl">Full-Stack &amp; AI Exp</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-val">3 Suites</div>
+            <div class="kpi-lbl">Open-Source AI/FDE</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-val">1,000+</div>
+            <div class="kpi-lbl">MAU SaaS Platform</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-val">M.Sc.</div>
+            <div class="kpi-lbl">Data Science · RWTH</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 01: FLAGSHIP AI & FDE SYSTEMS -->
+  <section id="flagship" class="block">
+    <div class="section-head reveal">
       <div>
-        <div class="stat-num">2</div>
-        <div class="stat-label">Certifications</div>
+        <div class="section-eyebrow">// 01 — Open-Source Flagship Suite</div>
+        <h2 class="section-heading">AI Engineering &amp; Forward Deployed Systems</h2>
       </div>
+      <p class="section-sub">
+        Three production-grade open-source platforms engineered with FastAPI, React, TypeScript, SQLite/FTS5, Groq cloud inference, automated CI eval harnesses, and Docker.
+      </p>
+    </div>
+
+    <div class="flagship-grid">
+      <!-- 1. OpenFDE -->
+      <article class="flagship-card reveal">
+        <div>
+          <div class="badge-row">
+            <span class="pill-tag">ACL RAG + HITL</span>
+            <span class="pill-metric">0 ACL Leaks · CI Verified</span>
+          </div>
+          <h3 class="card-title">OpenFDE</h3>
+          <p class="card-desc">
+            Open-Source Enterprise AI Ops Copilot &amp; Forward Deployed Engineering Platform combining secure hybrid retrieval with human governance.
+          </p>
+          <ul class="card-bullets">
+            <li>Pre-retrieval RBAC filtering (viewer, engineering, finance, admin) before SQLite FTS5 BM25 + cosine RRF scoring.</li>
+            <li>Human-in-the-Loop (HITL) approval queue gating incident tickets &amp; vendor SLA escalations with immutable audit logs.</li>
+            <li>10-case golden eval harness &amp; GitHub Actions CI gate failing merges if any cross-role leak occurs.</li>
+          </ul>
+          <div class="tech-chips">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">SQLite FTS5</span><span class="chip">Groq</span><span class="chip">CI Evals</span>
+          </div>
+        </div>
+        <a href="https://github.com/javed103/Open-Source-Forward-Deployed-Engineer-Platform" target="_blank" rel="noopener noreferrer" class="card-link">
+          View Repository on GitHub →
+        </a>
+      </article>
+
+      <!-- 2. VoxOps -->
+      <article class="flagship-card reveal">
+        <div>
+          <div class="badge-row">
+            <span class="pill-tag">Streaming Voice AI</span>
+            <span class="pill-metric">WS + Tool Calling</span>
+          </div>
+          <h3 class="card-title">VoxOps</h3>
+          <p class="card-desc">
+            Real-time streaming Voice AI Ops &amp; Support Agent over WebSockets with live SQLite tool execution and per-stage latency telemetry.
+          </p>
+          <ul class="card-bullets">
+            <li>Groq Whisper Large V3 Turbo STT, Qwen3.8-27B function calling, and dual-mode Orpheus / Browser TTS.</li>
+            <li>Live Web Audio API waveform visualizer, instant barge-in interruption, and real-time Orders/Tickets DB updates.</li>
+            <li>Per-turn Latency Waterfall (STT → LLM → Tool → TTS) and automated 6-case voice benchmark suite.</li>
+          </ul>
+          <div class="tech-chips">
+            <span class="chip">WebSockets</span><span class="chip">Whisper STT</span><span class="chip">Qwen3.8</span><span class="chip">Orpheus TTS</span><span class="chip">FastAPI</span><span class="chip">React</span>
+          </div>
+        </div>
+        <a href="https://github.com/javed103/VoxOps-Voice-AI-Agent" target="_blank" rel="noopener noreferrer" class="card-link">
+          View Repository on GitHub →
+        </a>
+      </article>
+
+      <!-- 3. ExtractFDE -->
+      <article class="flagship-card reveal">
+        <div>
+          <div class="badge-row">
+            <span class="pill-tag">Document AI + Guardrails</span>
+            <span class="pill-metric">Self-Repair Loop</span>
+          </div>
+          <h3 class="card-title">ExtractFDE</h3>
+          <p class="card-desc">
+            Unstructured PDF-to-JSON Extraction &amp; Human Verification Engine designed for FinTech, LegalTech, and enterprise FDE workflows.
+          </p>
+          <ul class="card-bullets">
+            <li>Parses invoices, contracts &amp; claims via pypdf with an automatic Pydantic v2 schema-repair retry loop.</li>
+            <li>Deterministic financial math &amp; SLA rules catch invoice discrepancies and route flagged docs to Human Review.</li>
+            <li>Side-by-side PDF evidence highlighting, correction drift metrics, and approved JSON/CSV export.</li>
+          </ul>
+          <div class="tech-chips">
+            <span class="chip">Pydantic v2</span><span class="chip">pypdf</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">SQLite</span><span class="chip">Docker</span>
+          </div>
+        </div>
+        <a href="https://github.com/javed103/ExtractFDE-PDF-to-JSON-Engine" target="_blank" rel="noopener noreferrer" class="card-link">
+          View Repository on GitHub →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 02: SELECTED PRODUCTION & SAAS PROJECTS -->
+  <section id="projects" class="block">
+    <div class="section-head reveal">
       <div>
-        <div class="stat-num">11+</div>
-        <div class="stat-label">Major Projects</div>
+        <div class="section-eyebrow">// 02 — Production &amp; SaaS Work</div>
+        <h2 class="section-heading">Selected Projects</h2>
       </div>
+      <div class="filter-bar" id="projectFilters">
+        <button type="button" class="filter-btn active" data-filter="all">All (11)</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI &amp; LLMs</button>
+        <button type="button" class="filter-btn" data-filter="saas">Enterprise &amp; SaaS</button>
+        <button type="button" class="filter-btn" data-filter="ecom">E-Commerce &amp; Mobile</button>
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      <article class="project-card reveal" data-cat="ai saas">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">Verifiable AI Infrastructure</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3 class="card-title">Verifiable AI Flight Recorder (VAFR)</h3>
+          <p class="card-desc">
+            Cryptographic compliance proxy &amp; independent audit infrastructure for enterprise AI systems (EU AI Act readiness). Emits Ed25519-signed RFC 8785 receipts anchored in an RFC 9162 Merkle transparency log with AES-256-GCM vaults, Rust verifier CLI, and React Auditor Portal.
+          </p>
+          <div class="tech-chips">
+            <span class="chip">Rust</span><span class="chip">Axum</span><span class="chip">Ed25519</span><span class="chip">RFC 9162 Merkle</span><span class="chip">AES-256-GCM</span><span class="chip">React</span><span class="chip">TypeScript</span>
+          </div>
+        </div>
+        <a href="https://github.com/javed103/VARF" target="_blank" rel="noopener noreferrer" class="card-link">View Repository on GitHub →</a>
+      </article>
+      <article class="project-card reveal" data-cat="ai saas">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">AI Compliance &amp; GovTech</span>
+            <span class="project-year">2025</span>
+          </div>
+          <h3 class="card-title">BauBridge — AI Building Permit Tool</h3>
+          <p class="card-desc">
+            AI-powered compliance tool analyzing architect PDF plans against German federal and state building laws (Baurecht) and regional regulations, generating XBau 2.0 compliant PDF and XML outputs for direct authority submission.
+          </p>
+        </div>
+        <div class="tech-chips">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Claude API</span><span class="chip">OpenAI API</span><span class="chip">XBau 2.0</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-cat="ai saas">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">SaaS Document Platform</span>
+            <span class="project-year">2025</span>
+          </div>
+          <h3 class="card-title">EditPDFDoc.com</h3>
+          <p class="card-desc">
+            Production PDF editing and AI document analysis platform serving 1,000+ monthly active users with secure cloud storage and multi-model LLM workflows.
+          </p>
+          <div class="tech-chips">
+            <span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">AWS S3</span><span class="chip">OpenAI API</span><span class="chip">Claude API</span>
+          </div>
+        </div>
+        <a href="https://editpdfdoc.com" target="_blank" rel="noopener noreferrer" class="card-link">Visit editpdfdoc.com →</a>
+      </article>
+
+      <article class="project-card reveal" data-cat="ai saas">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">HR Tech &amp; LLMs</span>
+            <span class="project-year">2025</span>
+          </div>
+          <h3 class="card-title">AI Recruitment Portal</h3>
+          <p class="card-desc">
+            End-to-end hiring platform featuring an LLM-based CV parsing engine, AI candidate scoring system, and automated structured interview pipeline.
+          </p>
+        </div>
+        <div class="tech-chips">
+          <span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">AWS S3</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-cat="saas">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">German B2B E-Invoicing SaaS</span>
+            <span class="project-year">2025</span>
+          </div>
+          <h3 class="card-title">RechnungsBrücke</h3>
+          <p class="card-desc">
+            Multi-tenant German B2B e-invoicing platform for the 2027 E-Rechnung mandate (EN 16931, ZUGFeRD 2.3/2.4 PDF/A-3 &amp; XRechnung 3.0), featuring KoSIT/Schematron validation, PDF.js template mapping, Celery workers, and GoBD/DATEV exports.
+          </p>
+        </div>
+        <div class="tech-chips">
+          <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Docker</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-cat="ai">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">Local-First Desktop AI</span>
+            <span class="project-year">2025</span>
+          </div>
+          <h3 class="card-title">Meeting Copilot Overlay</h3>
+          <p class="card-desc">
+            Electron desktop overlay assistant with OS-level screen-share exclusion (Win32 WDA_EXCLUDEFROMCAPTURE &amp; macOS), live Groq Whisper audio capture, question detection, and real-time talking-point streaming.
+          </p>
+        </div>
+        <div class="tech-chips">
+          <span class="chip">Electron</span><span class="chip">Node.js</span><span class="chip">Groq Whisper</span><span class="chip">Gemini API</span><span class="chip">Win32 FFI</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-cat="saas">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">Community Web App &amp; PWA</span>
+            <span class="project-year">2025</span>
+          </div>
+          <h3 class="card-title">VisaWait Germany</h3>
+          <p class="card-desc">
+            German visa appointment waitlist estimator &amp; tracker for global embassies (RK-Termin, Auslandsportal, VFS) with FIFO queue-velocity forecasting, SHA-256 reference masking, real-time chat, and installable PWA support.
+          </p>
+          <div class="tech-chips">
+            <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span><span class="chip">Tailwind CSS</span><span class="chip">PWA</span><span class="chip">Nginx</span>
+          </div>
+        </div>
+        <a href="https://visawait.editpdfdoc.com" target="_blank" rel="noopener noreferrer" class="card-link">Visit visawait.editpdfdoc.com →</a>
+      </article>
+
+      <article class="project-card reveal" data-cat="ai ecom">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">E-Commerce AI App</span>
+            <span class="project-year">2024</span>
+          </div>
+          <h3 class="card-title">RankFly SEO Optimizer</h3>
+          <p class="card-desc">
+            AI-integrated search engine optimization app for Shopify storefronts automating metadata generation, keyword optimization, and catalog audits.
+          </p>
+        </div>
+        <div class="tech-chips">
+          <span class="chip">Shopify API</span><span class="chip">Python</span><span class="chip">OpenAI API</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-cat="ai ecom">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">Storefront Deep Learning</span>
+            <span class="project-year">2024</span>
+          </div>
+          <h3 class="card-title">AI-Based Shopware 6 Chatbot</h3>
+          <p class="card-desc">
+            Intelligent conversational assistant embedded into Shopware 6 e-commerce stores for automated product guidance and customer support deflection.
+          </p>
+        </div>
+        <div class="tech-chips">
+          <span class="chip">Python</span><span class="chip">TensorFlow</span><span class="chip">Shopware 6</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-cat="saas ecom">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">Recruitment Web Portal</span>
+            <span class="project-year">2024</span>
+          </div>
+          <h3 class="card-title">Rooster Job Portal</h3>
+          <p class="card-desc">
+            Full-featured job board and candidate workflow management portal built with clean MVC architecture and scalable SQL querying.
+          </p>
+        </div>
+        <div class="tech-chips">
+          <span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-cat="ecom">
+        <div>
+          <div class="project-top">
+            <span class="project-cat">Cross-Platform Mobile</span>
+            <span class="project-year">2024</span>
+          </div>
+          <h3 class="card-title">CarPooling Mobile App</h3>
+          <p class="card-desc">
+            Cross-platform mobile ride-sharing application featuring real-time route matching, live location updates, and Firebase synchronization.
+          </p>
+        </div>
+        <div class="tech-chips">
+          <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Google Maps API</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 03: EXPERIENCE -->
+  <section id="experience" class="block">
+    <div class="section-head reveal">
       <div>
-        <div class="stat-num">MSc</div>
-        <div class="stat-label">Data Science RWTH</div>
+        <div class="section-eyebrow">// 03 — Career History</div>
+        <h2 class="section-heading">Work Experience</h2>
+      </div>
+      <p class="section-sub">
+        6+ years across AI startups, German publishing &amp; e-commerce enterprises, university research platforms, and clinical automation.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Senior Software Engineer</div>
+            <div class="exp-company">Cyber Adler (Full-Time) · Aachen, Germany (Remote)</div>
+          </div>
+          <span class="exp-period">10/2024 – Present</span>
+        </div>
+        <ul class="exp-list">
+          <li>Leading full-stack development, system architecture, and technical decision-making in a fast-paced startup environment.</li>
+          <li>Designing and developing scalable backend and frontend solutions across core product workflows.</li>
+          <li>Managing database architecture, server maintenance, deployment pipelines, and performance optimization on AWS.</li>
+          <li>Integrated LLMs to automate document analysis and generate AI-powered compliance reports.</li>
+        </ul>
+        <div class="tech-chips">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">TypeScript</span><span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">AWS</span><span class="chip">Jira</span>
+        </div>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Full Stack Developer</div>
+            <div class="exp-company">Bergmoser + Höller Verlag AG · Aachen, Germany</div>
+          </div>
+          <span class="exp-period">03/2023 – 09/2024</span>
+        </div>
+        <ul class="exp-list">
+          <li>Migrated 3 to 4 e-commerce stores from Shopware 5 to Shopware 6 with zero downtime, including ERP API bridges for invoice generation and stock synchronization.</li>
+          <li>Built headless sales channels using a Shopware 6 backend with React and WordPress frontends, improving page speed by 30%.</li>
+          <li>Developed custom Shopware 6 plugins in Symfony/PHP and managed GitLab CI/CD pipelines.</li>
+          <li>Developed C#/.NET desktop applications for internal inventory and invoice management.</li>
+        </ul>
+        <div class="tech-chips">
+          <span class="chip">Shopware 5 &amp; 6</span><span class="chip">PHP</span><span class="chip">Symfony</span><span class="chip">Twig</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">GitLab CI/CD</span><span class="chip">C# / .NET</span>
+        </div>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Application Developer (Part-Time)</div>
+            <div class="exp-company">RWTH Aachen University · Aachen, Germany</div>
+          </div>
+          <span class="exp-period">10/2022 – 02/2023</span>
+        </div>
+        <ul class="exp-list">
+          <li>Designed and delivered an interactive e-learning platform serving 5 university departments.</li>
+          <li>Built 20+ reusable React.js components with Hooks backed by a Node.js REST API.</li>
+        </ul>
+        <div class="tech-chips">
+          <span class="chip">React</span><span class="chip">Hooks</span><span class="chip">JavaScript ES6+</span><span class="chip">Node.js</span><span class="chip">Bootstrap</span><span class="chip">REST APIs</span>
+        </div>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">PowerApps Developer (Part-Time)</div>
+            <div class="exp-company">Uniklinik Aachen · Aachen, Germany</div>
+          </div>
+          <span class="exp-period">10/2021 – 12/2022</span>
+        </div>
+        <ul class="exp-list">
+          <li>Developed 3 PowerApps for clinical workflow automation using Microsoft Power Platform and Dataverse.</li>
+          <li>Built Power Automate workflows replacing manual Excel processes, cutting reporting time by 50%.</li>
+        </ul>
+        <div class="tech-chips">
+          <span class="chip">PowerApps</span><span class="chip">Power Automate</span><span class="chip">Power BI</span><span class="chip">Dataverse</span><span class="chip">SharePoint</span>
+        </div>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Full Stack Developer</div>
+            <div class="exp-company">Zpzen Technologies</div>
+          </div>
+          <span class="exp-period">12/2017 – 08/2021</span>
+        </div>
+        <ul class="exp-list">
+          <li>Designed, developed, and maintained scalable web applications using PHP (Laravel &amp; plain PHP) and Node.js, applying clean OOP architecture and security standards.</li>
+          <li>Developed custom plugins, themes, and extensions for WordPress and customized WooCommerce environments, bridging legacy systems with RESTful APIs.</li>
+          <li>Conducted performance and technical SEO audits to optimize page load times, asset delivery, and search rankings.</li>
+          <li>Built enterprise desktop applications for business process automation, reporting, and inventory management using C# and SQL Server.</li>
+        </ul>
+        <div class="tech-chips">
+          <span class="chip">PHP (Laravel, Yii)</span><span class="chip">Node.js</span><span class="chip">React.js</span><span class="chip">Redux</span><span class="chip">WordPress / WooCommerce</span><span class="chip">C# / ASP.NET</span><span class="chip">SQL Server</span><span class="chip">Figma</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 04: SKILLS -->
+  <section id="skills" class="block">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow">// 04 — Technical Stack</div>
+        <h2 class="section-heading">Skills &amp; Architecture</h2>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-num">// 01 — Work History</div>
-      <h2 class="section-title">Professional<br><em>Experience</em></h2>
-      <div class="divider"></div>
-    </div>
-    <div class="exp-grid">
-
-      <div class="exp-card reveal">
-        <div class="exp-header">
-          <div class="exp-company">Cyber Adler</div>
-          <div class="exp-period">08/2024 – Present</div>
-        </div>
-        <div class="exp-role">Senior Software Engineer</div>
-        <ul class="exp-desc">
-          <li>Leading full-stack development, system architecture, and technical decision-making in a startup environment</li>
-          <li>Designing and developing scalable backend & frontend solutions</li>
-          <li>Database design, server maintenance, deployment, and performance optimization on AWS</li>
-          <li>Integrated LLMs to automate document analysis and generate AI-powered compliance reports</li>
-        </ul>
-        <div class="tech-stack"><span>Tech: </span>FastAPI · Python · TypeScript · REST APIs · PostgreSQL · Redis · AWS · Jira · Agile/Scrum</div>
-      </div>
-
-      <div class="exp-card reveal">
-        <div class="exp-header">
-          <div class="exp-company">Bergmoser + Höller Verlag AG</div>
-          <div class="exp-period">03/2023 – 09/2024</div>
-        </div>
-        <div class="exp-role">Full Stack Developer</div>
-        <ul class="exp-desc">
-          <li>Migrated 3 to 4 stores from Shopware 5 to Shopware 6 with zero downtime, including ERP API bridges for invoice generation and stock sync</li>
-          <li>Built headless sales channels using Shopware 6 backend with React/WordPress frontend, improving page speed by around 30%</li>
-          <li>Developed custom Shopware 6 plugins in Symfony/PHP and managed GitLab CI/CD pipelines</li>
-          <li>Developed C#/.NET desktop applications for inventory and invoice management</li>
-        </ul>
-        <div class="tech-stack"><span>Tech: </span>Shopware 5/6 · PHP · Symfony · Twig · JavaScript · TypeScript · Sass · Node.js · GitLab CI/CD · C# · Desktop Apps</div>
-      </div>
-
-      <div class="exp-card reveal">
-        <div class="exp-header">
-          <div class="exp-company">RWTH Aachen University</div>
-          <div class="exp-period">10/2022 – 02/2023</div>
-        </div>
-        <div class="exp-role">Application Developer (Part Time)</div>
-        <ul class="exp-desc">
-          <li>Designed and delivered an interactive e-learning platform for 5 university departments</li>
-          <li>Built 20+ reusable React.js components with Hooks and a Node.js REST API backend</li>
-        </ul>
-        <div class="tech-stack"><span>Tech: </span>React · Hooks · JavaScript ES6+ · Node.js · HTML5 · CSS3 · Bootstrap · REST APIs</div>
-      </div>
-
-      <div class="exp-card reveal">
-        <div class="exp-header">
-          <div class="exp-company">Uniklinik Aachen</div>
-          <div class="exp-period">10/2021 – 12/2022</div>
-        </div>
-        <div class="exp-role">PowerApps Developer (Part Time)</div>
-        <ul class="exp-desc">
-          <li>Developed 3 PowerApps for clinical workflow automation using Power Platform and Dataverse</li>
-          <li>Built Power Automate workflows that replaced manual Excel processes, cutting reporting time by 50%</li>
-        </ul>
-        <div class="tech-stack"><span>Tech: </span>PowerApps · Power Automate · Power BI · Dataverse · SharePoint · Teams · Excel</div>
-      </div>
-
-      <div class="exp-card reveal">
-        <div class="exp-header">
-          <div class="exp-company">Zpzen Technologies</div>
-          <div class="exp-period">12/2017 – 12/2021</div>
-        </div>
-        <div class="exp-role">Full Stack Developer</div>
-        <ul class="exp-desc">
-          <li>Scalable Backend Engineering: Designed, developed, and maintained robust web applications utilizing PHP (Laravel ecosystem & plain PHP) and Node.js, prioritizing clean Object-Oriented Programming (OOP) patterns and strict security standards</li>
-          <li>E-Commerce & CMS Customization: Developed and maintained advanced custom plugins, themes, and extensions within WordPress/Heavily customized WooCommerce environments, bridging legacy systems with modern RESTful APIs</li>
-          <li>Technical Performance & SEO: Conducted thorough performance audits to optimize web application loading times, asset delivery, and Search Engine Optimization (SEO) technical baselines</li>
-          <li>Developed enterprise desktop applications for business process automation, reporting, and inventory management using C# and SQL Server</li>
-        </ul>
-        <div class="tech-stack"><span>Tech: </span>PHP (Laravel, Plain PHP, Yii) · Node.js · JavaScript · React.js · Redux.js · SQL · WordPress · HTML5 · CSS3 · Git · REST APIs · Technical SEO · C# · ASP.NET · UI/UX · Figma</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-num">// 02 — Expertise</div>
-      <h2 class="section-title">Technical<br><em>Skills</em></h2>
-      <div class="divider"></div>
-    </div>
     <div class="skills-grid">
-      <div class="skill-cat reveal">
-        <div class="skill-cat-title">Frontend</div>
-        <div class="skill-tags">
-          <span class="skill-tag">React</span>
-          <span class="skill-tag">Next.js</span>
-          <span class="skill-tag">Angular</span>
-          <span class="skill-tag">Vue</span>
-          <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">JavaScript ES6+</span>
-          <span class="skill-tag">HTML</span>
-          <span class="skill-tag">Tailwind</span>
-          <span class="skill-tag">Bootstrap</span>
-          <span class="skill-tag">SCSS</span>
-          <span class="skill-tag">Twig</span>
-          <span class="skill-tag">UI/UX</span>
-          <span class="skill-tag">Figma</span>
+      <div class="skill-card reveal">
+        <div class="skill-title">AI Systems &amp; Data Science</div>
+        <div class="tech-chips">
+          <span class="chip">Python</span><span class="chip">LLM Integration</span><span class="chip">Hybrid RAG</span><span class="chip">Agentic Tool Calling</span><span class="chip">Voice AI (Whisper/TTS)</span><span class="chip">CI Evals</span><span class="chip">OpenAI API</span><span class="chip">Claude API</span><span class="chip">Groq</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Scikit-Learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Power BI</span>
         </div>
       </div>
-      <div class="skill-cat reveal">
-        <div class="skill-cat-title">Backend</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">PHP</span>
-          <span class="skill-tag">C#</span>
-          <span class="skill-tag">Laravel</span>
-          <span class="skill-tag">Symfony</span>
-          <span class="skill-tag">Django</span>
-          <span class="skill-tag">FastAPI</span>
-          <span class="skill-tag">Express.js</span>
-          <span class="skill-tag">REST API</span>
-          <span class="skill-tag">GraphQL</span>
-          <span class="skill-tag">Spring Boot</span>
-          <span class="skill-tag">Microservices</span>
+
+      <div class="skill-card reveal">
+        <div class="skill-title">Frontend Engineering</div>
+        <div class="tech-chips">
+          <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Angular</span><span class="chip">Vue</span><span class="chip">JavaScript ES6+</span><span class="chip">Tailwind CSS</span><span class="chip">HTML5 / CSS3</span><span class="chip">SCSS</span><span class="chip">Bootstrap</span><span class="chip">Twig</span><span class="chip">UI/UX</span><span class="chip">Figma</span>
         </div>
       </div>
-      <div class="skill-cat reveal">
-        <div class="skill-cat-title">Data Science & AI</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">TensorFlow</span>
-          <span class="skill-tag">PyTorch</span>
-          <span class="skill-tag">Scikit-Learn</span>
-          <span class="skill-tag">Pandas</span>
-          <span class="skill-tag">NumPy</span>
-          <span class="skill-tag">OpenAI</span>
-          <span class="skill-tag">Claude</span>
-          <span class="skill-tag">LLM Integration</span>
-          <span class="skill-tag">Power BI</span>
-          <span class="skill-tag">Jupyter</span>
+
+      <div class="skill-card reveal">
+        <div class="skill-title">Backend &amp; APIs</div>
+        <div class="tech-chips">
+          <span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">Symfony</span><span class="chip">Django</span><span class="chip">C# / .NET</span><span class="chip">Spring Boot</span><span class="chip">REST APIs</span><span class="chip">GraphQL</span><span class="chip">WebSockets</span><span class="chip">Microservices</span>
         </div>
       </div>
-      <div class="skill-cat reveal">
-        <div class="skill-cat-title">E-Commerce & CMS</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Shopware 5/6</span>
-          <span class="skill-tag">WordPress WooCommerce</span>
-          <span class="skill-tag">Shopify</span>
-          <span class="skill-tag">Magento</span>
-          <span class="skill-tag">Strapi</span>
-          <span class="skill-tag">Contentful</span>
-          <span class="skill-tag">Algolia</span>
-          <span class="skill-tag">Elasticsearch</span>
+
+      <div class="skill-card reveal">
+        <div class="skill-title">Cloud &amp; DevOps</div>
+        <div class="tech-chips">
+          <span class="chip">AWS (S3)</span><span class="chip">Azure (DevOps, Key Vault, App Service)</span><span class="chip">Docker</span><span class="chip">GitLab CI/CD</span><span class="chip">GitHub Actions</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Nginx</span>
         </div>
       </div>
-      <div class="skill-cat reveal">
-        <div class="skill-cat-title">DevOps & Cloud</div>
-        <div class="skill-tags">
-          <span class="skill-tag">AWS S3</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">GitLab CI/CD</span>
-          <span class="skill-tag">GitHub Actions</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Linux</span>
-          <span class="skill-tag">Nginx</span>
+
+      <div class="skill-card reveal">
+        <div class="skill-title">Databases &amp; Search</div>
+        <div class="tech-chips">
+          <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQL Server</span><span class="chip">SQLite FTS5</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">Dataverse</span><span class="chip">Firebase</span><span class="chip">Elasticsearch</span><span class="chip">Algolia</span>
         </div>
       </div>
-      <div class="skill-cat reveal">
-        <div class="skill-cat-title">Databases & Auth</div>
-        <div class="skill-tags">
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">Dataverse</span>
-          <span class="skill-tag">SQL Server</span>
-          <span class="skill-tag">MongoDB</span>
-          <span class="skill-tag">Redis</span>
-          <span class="skill-tag">Firebase</span>
-          <span class="skill-tag">OAuth2</span>
-          <span class="skill-tag">JWT</span>
-          <span class="skill-tag">Auth0</span>
-          <span class="skill-tag">Stripe</span>
-          <span class="skill-tag">PayPal</span>
+
+      <div class="skill-card reveal">
+        <div class="skill-title">E-Commerce, Auth &amp; Tools</div>
+        <div class="tech-chips">
+          <span class="chip">Shopware 5 &amp; 6</span><span class="chip">WordPress</span><span class="chip">WooCommerce</span><span class="chip">Shopify</span><span class="chip">Magento</span><span class="chip">Strapi</span><span class="chip">Contentful</span><span class="chip">OAuth2 / JWT</span><span class="chip">Auth0</span><span class="chip">Stripe / PayPal / Square</span><span class="chip">Jira / Confluence</span><span class="chip">Tableau / Celonis</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-num">// 03 — Selected Work</div>
-      <h2 class="section-title">Featured<br><em>Projects</em></h2>
-      <div class="divider"></div>
+  <!-- SECTION 05: EDUCATION & CERTIFICATIONS -->
+  <section id="credentials" class="block">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow">// 05 — Academic &amp; Professional Credentials</div>
+        <h2 class="section-heading">Education &amp; Certifications</h2>
+      </div>
     </div>
-    <div class="projects-grid">
 
-      <div class="project-card reveal">
-        <div class="project-num">01 — AI Building Permit Tool</div>
-        <div class="project-name">BauBridge</div>
-        <p class="project-desc">AI-powered tool that analyzes architect PDF plans and checks compliance against German federal and state building laws (Baurecht) and regional regulations. Generates XBau 2.0 compliant PDF and XML output files ready for direct submission to German building authorities.</p>
-        <div class="project-tech">
-          <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Claude API</span><span>OpenAI API</span><span>XBau 2.0</span>
-        </div>
+    <div class="cred-grid">
+      <div class="cred-card reveal">
+        <div class="cred-issuer">RWTH Aachen University · Aachen, Germany</div>
+        <div class="cred-name">M.Sc. in Data Science (Part-Time)</div>
+        <div class="cred-meta">10/2021 – Present (Expected Graduation: 2027)</div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-num">02 — AI Platform</div>
-        <div class="project-name">AI Recruitment Portal</div>
-        <p class="project-desc">LLM-based CV parsing, AI candidate scoring and automated interview pipeline solution.</p>
-        <div class="project-tech">
-          <span>Next.js</span><span>Node.js</span><span>AWS S3</span><span>Express.js</span><span>TensorFlow</span><span>PyTorch</span><span>LLMs</span>
-        </div>
+      <div class="cred-card reveal">
+        <div class="cred-issuer">COMSATS University · Islamabad, Pakistan</div>
+        <div class="cred-name">B.Sc. in Computer Science</div>
+        <div class="cred-meta">02/2014 – 03/2018</div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-num">03 — SaaS Document Platform</div>
-        <div class="project-name">EditPDFDoc.com</div>
-        <p class="project-desc">PDF editing and AI document analysis platform serving 1,000+ monthly active users.</p>
-        <div class="project-tech">
-          <span>Next.js</span><span>Node.js</span><span>AWS S3</span><span>OpenAI API</span><span>Claude API</span>
-        </div>
+      <div class="cred-card reveal">
+        <div class="cred-issuer">Anthropic · Verified Certification</div>
+        <div class="cred-name">Claude with Amazon Bedrock Certification</div>
+        <div class="cred-meta">Enterprise LLM architecture, prompting &amp; Bedrock integration</div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-num">04 — SEO App</div>
-        <div class="project-name">RankFly SEO Optimizer</div>
-        <p class="project-desc">AI-integrated search engine optimization app for e-commerce platforms using Shopify API and OpenAI integration.</p>
-        <div class="project-tech">
-          <span>Shopify API</span><span>Python</span><span>OpenAI API</span>
-        </div>
+      <div class="cred-card reveal">
+        <div class="cred-issuer">Shopware AG · Advanced Developer</div>
+        <div class="cred-name">Shopware 6 Advanced Developer Certification</div>
+        <div class="cred-meta">Plugin architecture, headless APIs &amp; enterprise store migrations</div>
       </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">05 — E-Commerce Chatbot</div>
-        <div class="project-name">AI-Based Shopware 6 Chatbot</div>
-        <p class="project-desc">Intelligent assistant for Shopware 6 storefronts using deep learning models for product assistance and customer query automation.</p>
-        <div class="project-tech">
-          <span>Python</span><span>TensorFlow</span><span>Shopware 6</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">06 — Web Portal</div>
-        <div class="project-name">Rooster Job Portal</div>
-        <p class="project-desc">Full-featured recruitment and job management web application built with robust backend logic.</p>
-        <div class="project-tech">
-          <span>Laravel</span><span>PHP</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">07 — Mobile App</div>
-        <div class="project-name">Car Pooling App</div>
-        <p class="project-desc">Cross-platform mobile application with real-time route coordination and location services.</p>
-        <div class="project-tech">
-          <span>Flutter</span><span>Firebase</span><span>Google Maps API</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">08 — Community Web App &amp; PWA</div>
-        <div class="project-name">VisaWait Germany</div>
-        <p class="project-desc">Community-driven German visa appointment waitlist estimator and live tracker for embassies worldwide (RK-Termin, Auslandsportal &amp; VFS). Features FIFO queue-velocity forecasting, privacy-safe SHA-256 reference masking, real-time community chat, built-in visitor analytics, and installable PWA support.</p>
-        <div class="project-tech">
-          <span>Node.js</span><span>Express</span><span>SQLite</span><span>Tailwind CSS</span><span>Chart.js</span><span>PWA</span><span>Nginx</span>
-        </div>
-        <a href="https://visawait.editpdfdoc.com" target="_blank" rel="noopener noreferrer" class="project-link">Visit Live App</a>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">09 — German B2B E-Invoicing SaaS</div>
-        <div class="project-name">RechnungsBrücke</div>
-        <p class="project-desc">Production-ready multi-tenant German B2B e-invoicing platform built for the 2027 E-Rechnung mandate (EN 16931, ZUGFeRD 2.3/2.4 PDF/A-3 &amp; XRechnung 3.0 UBL/CII). Features a public E-Invoice Validator with KoSIT/Mustang &amp; Schematron diagnostics, interactive PDF.js bounding-box template mapping preserving legacy layouts, programmable SMTP relay, Redis/Celery batch workers, exception quarantine workbench, and GoBD/DATEV archive exports.</p>
-        <div class="project-tech">
-          <span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Python</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>ZUGFeRD / XRechnung</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">10 — AI Desktop Assistant</div>
-        <div class="project-name">Meeting Copilot Overlay</div>
-        <p class="project-desc">Local-first Electron desktop overlay assistant for live engineering meetings with OS-level screen-share exclusion (Win32 WDA_EXCLUDEFROMCAPTURE &amp; macOS content protection). Captures live meeting audio via Groq Whisper, filters side chatter with real-time question detection, and streams concise talking points using Groq, Gemini, or local LLMs.</p>
-        <div class="project-tech">
-          <span>Electron</span><span>Node.js</span><span>Groq API</span><span>Whisper STT</span><span>Gemini API</span><span>Win32 FFI</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-num">11 — Verifiable AI Infrastructure</div>
-        <div class="project-name">Verifiable AI Flight Recorder (VAFR)</div>
-        <p class="project-desc">Cryptographic compliance proxy and independent audit infrastructure for enterprise AI systems (EU AI Act readiness). Intercepts OpenAI-compatible inference calls to emit Ed25519-signed, RFC 8785 canonical receipts anchored in an O(log n) RFC 9162 Merkle transparency log with AES-256-GCM encrypted evidence vaults, fail-closed recording, selective disclosure, a standalone Rust verifier CLI, and a React client-side Auditor Portal.</p>
-        <div class="project-tech">
-          <span>Rust</span><span>Axum</span><span>Ed25519</span><span>RFC 9162 Merkle</span><span>AES-256-GCM</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span>
-        </div>
-        <a href="https://github.com/javed103/VARF" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub</a>
-      </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-num">// 04 — Credentials</div>
-      <h2 class="section-title">Certifications<br><em>& Education</em></h2>
-      <div class="divider"></div>
-    </div>
-    <div class="certs-grid">
-
-      <div class="cert-card reveal">
-        <div class="cert-issuer">Anthropic</div>
-        <div class="cert-name">Claude with Amazon Bedrock Certification</div>
-        <div class="cert-date">2025</div>
-        <div class="cert-badge">Verified Certificate</div>
-      </div>
-
-      <div class="cert-card reveal">
-        <div class="cert-issuer">Shopware AG</div>
-        <div class="cert-name">Shopware 6 Advanced Developer Certification</div>
-        <div class="cert-date">2024</div>
-        <div class="cert-badge">Advanced Certification</div>
-      </div>
-
-      <div class="cert-card reveal">
-        <div class="cert-issuer">RWTH Aachen University</div>
-        <div class="cert-name">M.Sc. Data Science</div>
-        <div class="cert-date">10/2021 – Present (Expected 2026) · Aachen, Germany</div>
-        <div class="cert-badge">Academic Degree</div>
-      </div>
-
-      <div class="cert-card reveal">
-        <div class="cert-issuer">COMSATS University</div>
-        <div class="cert-name">B.Sc. Computer Science</div>
-        <div class="cert-date">02/2014 – 03/2018 · Islamabad, Pakistan</div>
-        <div class="cert-badge">Academic Degree</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-glow"></div>
-  <div class="container">
-    <div class="contact-inner">
-      <div class="reveal">
-        <div class="section-num">// 05 — Let's Connect</div>
-        <div class="contact-big">
-          Let's<br>build<br><em>something</em><br>great.
+  <!-- SECTION 06: CONTACT -->
+  <section id="contact" class="block">
+    <div class="contact-box reveal">
+      <div>
+        <div class="section-eyebrow">// 06 — Let's Connect</div>
+        <h2 class="section-heading" style="margin-bottom: 10px;">Ready to ship your next AI or full-stack system.</h2>
+        <p class="section-sub">
+          Based in Aachen, Germany with an Unrestricted German Work Permit. Open to AI Developer, Forward Deployed Engineer, and Senior Full-Stack roles.
+        </p>
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="copyEmailBtn" style="border:none; cursor:pointer;">Copy Email Address</button>
+          <a href="mailto:j.ameen0390@gmail.com" class="btn-secondary">Send Email</a>
         </div>
-        <div class="divider" style="margin-top:32px"></div>
       </div>
-      <div class="contact-links reveal">
-        <a href="mailto:j.ameen0390@gmail.com" class="contact-item">
-          <div class="contact-icon">✉</div>
-          <div>
-            <span class="contact-label">Email</span>
-            <span class="contact-value">j.ameen0390@gmail.com</span>
-          </div>
+
+      <div class="contact-grid">
+        <a href="mailto:j.ameen0390@gmail.com" class="contact-tile">
+          <span class="contact-lbl">Email</span>
+          <span class="contact-val">j.ameen0390@gmail.com</span>
         </a>
-        <a href="tel:+4917677880390" class="contact-item">
-          <div class="contact-icon">☏</div>
-          <div>
-            <span class="contact-label">Phone</span>
-            <span class="contact-value">+49 176 77880390</span>
-          </div>
+        <a href="tel:+4917677880390" class="contact-tile">
+          <span class="contact-lbl">Phone</span>
+          <span class="contact-val">+49 176 77880390</span>
         </a>
-        <a href="https://javed103.github.io/Javedamin/" target="_blank" class="contact-item">
-          <div class="contact-icon">⬡</div>
-          <div>
-            <span class="contact-label">Portfolio</span>
-            <span class="contact-value">javed103.github.io/Javedamin/</span>
-          </div>
+        <a href="https://github.com/javed103" target="_blank" rel="noopener noreferrer" class="contact-tile">
+          <span class="contact-lbl">GitHub</span>
+          <span class="contact-val">github.com/javed103</span>
         </a>
-        <div class="contact-item" style="cursor:default">
-          <div class="contact-icon">◈</div>
-          <div>
-            <span class="contact-label">Location</span>
-            <span class="contact-value">Aachen, Germany 🇩🇪</span>
-          </div>
+        <div class="contact-tile">
+          <span class="contact-lbl">Location &amp; Permit</span>
+          <span class="contact-val">52072 Aachen · Unrestricted DE</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container">
+  <footer>
     <div class="footer-inner">
-      <div class="footer-name">Javed Amin — Senior Software Engineer</div>
-      <div class="footer-copy">© 2026 · Aachen, Germany · Built with precision</div>
+      <span>Javed Amin — AI Engineer, Forward Deployed Engineer &amp; Senior Full-Stack Developer</span>
+      <span>© 2026 · Aachen, Germany</span>
     </div>
-  </div>
-</footer>
+  </footer>
+</main>
 
 <script>
-  // ── THEME TOGGLE ──
-  const html = document.documentElement;
-  const btnDark  = document.getElementById('btnDark');
-  const btnLight = document.getElementById('btnLight');
-
-  const saved       = localStorage.getItem('ja-theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
-
-  function applyTheme(theme) {
-    if (theme === 'light') {
-      html.setAttribute('data-theme', 'light');
-      btnDark.classList.remove('active');
-      btnLight.classList.add('active');
+  // Theme persistence
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(mode) {
+    if (mode === 'light') {
+      root.setAttribute('data-theme', 'light');
+      themeBtn.textContent = '🌙 Dark';
     } else {
-      html.removeAttribute('data-theme');
-      btnDark.classList.add('active');
-      btnLight.classList.remove('active');
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = '☀️ Light';
     }
-    localStorage.setItem('ja-theme', theme);
+    localStorage.setItem('ja-theme', mode);
   }
+  const savedTheme = localStorage.getItem('ja-theme');
+  applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  themeBtn.addEventListener('click', () => {
+    const isLight = root.getAttribute('data-theme') === 'light';
+    applyTheme(isLight ? 'dark' : 'light');
+  });
 
-  btnDark.addEventListener('click',  () => applyTheme('dark'));
-  btnLight.addEventListener('click', () => applyTheme('light'));
+  // Mobile drawer & smooth scroll
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  menuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
 
-  // ── SMOOTH SCROLL ──
-  function smoothScrollTo(targetId) {
-    const el = document.getElementById(targetId);
-    if (!el) return;
-    const navH = document.querySelector('nav').offsetHeight;
-    const top  = el.getBoundingClientRect().top + window.scrollY - navH - 16;
-    window.scrollTo({ top, behavior: 'smooth' });
-  }
-
-  document.addEventListener('click', function(e) {
-    if (e.target.closest('#themeToggle')) return;
+  document.addEventListener('click', (e) => {
     const link = e.target.closest('[data-scroll]');
     if (!link) return;
     e.preventDefault();
-    smoothScrollTo(link.getAttribute('data-scroll'));
-    mobileMenu.classList.remove('open');
-    hamburger.classList.remove('open');
+    const target = document.getElementById(link.getAttribute('data-scroll'));
+    if (target) {
+      const navH = document.querySelector('nav').offsetHeight;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navH - 10, behavior: 'smooth' });
+    }
+    mobileDrawer.classList.remove('open');
   });
 
-  // ── HAMBURGER ──
-  const hamburger  = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
+  // Project category filter
+  const filterBtns = document.querySelectorAll('#projectFilters .filter-btn');
+  const projectCards = document.querySelectorAll('#projectsGrid .project-card');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      projectCards.forEach((card) => {
+        const cats = (card.getAttribute('data-cat') || '').split(' ');
+        if (filter === 'all' || cats.includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
   });
 
-  // ── CURSOR GLOW ──
-  const glow = document.getElementById('cursorGlow');
-  document.addEventListener('mousemove', e => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top  = e.clientY + 'px';
+  // Copy email helper
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  copyEmailBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('j.ameen0390@gmail.com');
+      copyEmailBtn.textContent = 'Copied: j.ameen0390@gmail.com';
+      setTimeout(() => { copyEmailBtn.textContent = 'Copy Email Address'; }, 2200);
+    } catch {
+      window.location.href = 'mailto:j.ameen0390@gmail.com';
+    }
   });
 
-  // ── SCROLL REVEAL ──
-  const reveals = document.querySelectorAll('.reveal');
-  const revObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+  // Scroll reveal + active nav spy
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        revObserver.unobserve(entry.target);
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.08 });
-  reveals.forEach(el => revObserver.observe(el));
+  revealEls.forEach((el) => observer.observe(el));
 
-  // ── NAV ACTIVE STATE ──
   const sections = document.querySelectorAll('section[id]');
-  const navLinks  = document.querySelectorAll('.nav-links a[data-scroll]');
-
+  const navLinks = document.querySelectorAll('.nav-links a[data-scroll]');
   window.addEventListener('scroll', () => {
     const navH = document.querySelector('nav').offsetHeight;
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - navH - 60) current = s.id;
+    let current = 'hero';
+    sections.forEach((sec) => {
+      if (window.scrollY >= sec.offsetTop - navH - 80) current = sec.id;
     });
-    navLinks.forEach(a => {
-      const isActive = a.getAttribute('data-scroll') === current;
-      a.style.color      = isActive ? 'var(--accent)' : '';
-      a.style.fontWeight = isActive ? '600' : '';
+    navLinks.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('data-scroll') === current);
     });
   });
 </script>
